@@ -1,0 +1,16 @@
+{
+  "name": "clean-voice-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline, browser-based voice cleanup tool (RNNoise WASM + DSP chain)",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node tools/selftest.mjs",
+    "verify": "node tools/verify-exact.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

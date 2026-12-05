@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clean — user guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>main{max-width:820px} h2{margin-top:28px;font-size:16px} code{font-family:var(--mono);background:var(--canvas);padding:1px 5px;border-radius:4px} li{margin:6px 0}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">clean</span><span class="sub">user guide</span></div>
+  <nav class="tabs"><a class="tab" href="index.html">← Open tool</a></nav>
+</header>
+<main>
+  <h2>Quick start</h2>
+  <ol>
+    <li>Press <strong>Demo</strong> to hear a processed sample immediately, or press
+      <strong>Open file</strong> / drop a file anywhere / press <strong>Rec</strong>.</li>
+    <li>Wait for processing to finish — four Web Workers clean the audio in parallel.</li>
+    <li>Press <strong>Play</strong>. Press <strong>Effects</strong> (or <code>B</code>) to
+      switch between the original and cleaned versions at matched loudness.</li>
+    <li>Adjust controls, then press <strong>download wav</strong>.</li>
+  </ol>
+
+  <h2>Which mode?</h2>
+  <ul>
+    <li><strong>Basic</strong> — noise strength, click/hum removal, de-esser, leveler,
+      loudness, voice preset and EQ.</li>
+    <li><strong>Advanced</strong> — adds the spectrum view, saturation drive and the
+      detected-click list.</li>
+    <li><strong>Noise reduction</strong>: <em>AI</em> uses the bundled RNNoise WASM
+      (best for speech); <em>Profile</em> is a spectral gate that works without the
+      neural model; <em>Off</em> keeps only the other stages.</li>
+  </ul>
+
+  <h2>Controls</h2>
+  <ul>
+    <li><strong>Strength</strong> — how much of the AI-cleaned signal is mixed in.</li>
+    <li><strong>Clicks / sensitivity</strong> — LPC-residual impulse detection; higher
+      sensitivity catches quieter clicks but may affect plosives.</li>
+    <li><strong>Hum</strong> — notch filters at 50 or 60 Hz and their harmonics.</li>
+    <li><strong>Voice preset + Auto EQ</strong> — target curve correction; Warmth /
+      Clarity / Air tilt the 10 bands.</li>
+    <li><strong>Loudness</strong> — −14 LUFS for YouTube/Reels, −16 LUFS for podcasts.</li>
+  </ul>
+
+  <h2>Shortcuts</h2>
+  <p><code>Space</code> play/pause · <code>B</code> effects A/B ·
+     <code>Ctrl/⌘+Z</code> undo · click the waveform to seek · double-click a slider
+     to reset it.</p>
+
+  <h2>Privacy</h2>
+  <p>Processing happens entirely in your browser. Nothing is uploaded; there is no
+    analytics, no CDN and no external font. The RNNoise WASM build is bundled in
+    <code>vendor/</code>.</p>
+</main>
+</body>
+</html>
